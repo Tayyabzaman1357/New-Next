@@ -1,5 +1,7 @@
+
 "use client"
 
+import { useState, useEffect } from "react";
 import { Calendar, ClipboardList, Stethoscope, AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -14,6 +16,12 @@ interface TimelineItem {
 }
 
 export function HistoryTimeline({ items }: { items: TimelineItem[] }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="relative pl-8 space-y-8 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border">
       {items.map((item, idx) => {
@@ -36,7 +44,15 @@ export function HistoryTimeline({ items }: { items: TimelineItem[] }) {
               <div className="flex justify-between items-start mb-2">
                 <div>
                   <h4 className="font-bold text-sm">{item.title}</h4>
-                  <p className="text-xs text-muted-foreground">{new Date(item.date).toLocaleDateString()} at {new Date(item.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {mounted ? (
+                      <>
+                        {new Date(item.date).toLocaleDateString()} at {new Date(item.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </>
+                    ) : (
+                      "Loading date..."
+                    )}
+                  </p>
                 </div>
                 {item.status && (
                   <Badge variant="outline" className="text-[10px] capitalize">{item.status}</Badge>

@@ -1,6 +1,8 @@
+
 "use client"
 
 import { useParams, useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 import { PATIENTS, APPOINTMENTS, PRESCRIPTIONS, DIAGNOSIS_LOGS } from "@/lib/db";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,6 +24,12 @@ import { HistoryTimeline } from "@/components/patients/HistoryTimeline";
 export default function PatientProfile() {
   const { id } = useParams();
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const patient = PATIENTS.find(p => p.id === id);
 
   if (!patient) return <div className="p-12 text-center">Patient not found</div>;
@@ -63,7 +71,9 @@ export default function PatientProfile() {
             {patient.name}
             <Badge variant="outline" className="text-xs">{patient.id}</Badge>
           </h1>
-          <p className="text-muted-foreground">Registered on {new Date(patient.createdAt).toLocaleDateString()}</p>
+          <p className="text-muted-foreground">
+            Registered on {mounted ? new Date(patient.createdAt).toLocaleDateString() : '...'}
+          </p>
         </div>
         <div className="ml-auto flex gap-2">
           <Button variant="outline" className="gap-2">
@@ -139,7 +149,9 @@ export default function PatientProfile() {
                 <Card key={p.id} className="border-none shadow-sm hover:ring-1 hover:ring-primary/20 transition-all">
                   <CardHeader className="flex flex-row items-center justify-between pb-2">
                     <CardTitle className="text-lg">Prescription #{p.id}</CardTitle>
-                    <Badge variant="secondary">{new Date(p.createdAt).toLocaleDateString()}</Badge>
+                    <Badge variant="secondary">
+                      {mounted ? new Date(p.createdAt).toLocaleDateString() : '...'}
+                    </Badge>
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-2 gap-4 mb-4">

@@ -1,5 +1,7 @@
+
 "use client"
 
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -11,6 +13,11 @@ import { Badge } from "@/components/ui/badge";
 
 export default function PatientsList() {
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <div className="space-y-8">
@@ -67,7 +74,7 @@ export default function PatientsList() {
                   </TableCell>
                   <TableCell className="text-sm">{patient.contact}</TableCell>
                   <TableCell className="text-sm">
-                    {new Date(patient.createdAt).toLocaleDateString()}
+                    {mounted ? new Date(patient.createdAt).toLocaleDateString() : '...'}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">

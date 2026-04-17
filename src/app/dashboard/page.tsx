@@ -1,5 +1,7 @@
+
 "use client"
 
+import { useState, useEffect } from "react";
 import { StatsGrid } from "@/components/dashboard/StatsGrid";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,6 +11,12 @@ import { APPOINTMENTS, PATIENTS } from "@/lib/db";
 import { Badge } from "@/components/ui/badge";
 
 export default function Dashboard() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -66,7 +74,7 @@ export default function Dashboard() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        {new Date(apt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {mounted ? new Date(apt.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--'}
                       </TableCell>
                       <TableCell>
                         <Badge variant={apt.status === 'confirmed' ? 'default' : 'secondary'} className="capitalize">

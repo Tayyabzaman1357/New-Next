@@ -1,12 +1,13 @@
+
 "use client"
 
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PlusCircle, Search, ClipboardList, Download, FileText, Sparkles } from "lucide-react";
 import { PRESCRIPTIONS, PATIENTS } from "@/lib/db";
-import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { getPrescriptionExplanation, type PrescriptionExplanationOutput } from "@/ai/flows/prescription-explanation-flow";
 import { Loader2 } from "lucide-react";
@@ -14,6 +15,11 @@ import { Loader2 } from "lucide-react";
 export default function PrescriptionsPage() {
   const [explainingId, setExplainingId] = useState<string | null>(null);
   const [explanation, setExplanation] = useState<PrescriptionExplanationOutput | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleExplain = async (id: string) => {
     const rx = PRESCRIPTIONS.find(p => p.id === id);
@@ -75,7 +81,9 @@ export default function PrescriptionsPage() {
                 return (
                   <TableRow key={rx.id}>
                     <TableCell className="font-semibold">{patient?.name}</TableCell>
-                    <TableCell>{new Date(rx.createdAt).toLocaleDateString()}</TableCell>
+                    <TableCell>
+                      {mounted ? new Date(rx.createdAt).toLocaleDateString() : '...'}
+                    </TableCell>
                     <TableCell className="max-w-xs truncate text-muted-foreground">
                       {rx.medicines.join(', ')}
                     </TableCell>
