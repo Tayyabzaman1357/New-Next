@@ -3,26 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --background: 204 25% 95%; /* #F0F4F7 */
+  --background: 204 25% 97%; /* Lighter medical background */
   --foreground: 216 70% 10%;
   --card: 0 0% 100%;
   --card-foreground: 216 70% 10%;
   --popover: 0 0% 100%;
   --popover-foreground: 216 70% 10%;
-  --primary: 216 70% 44%; /* #2261BF */
+  --primary: 216 70% 44%; /* #2261BF - Clinical Blue */
   --primary-foreground: 0 0% 100%;
-  --secondary: 191 61% 56%; /* #4CBAD2 */
+  --secondary: 191 61% 56%; /* #4CBAD2 - Teal */
   --secondary-foreground: 216 70% 10%;
-  --muted: 204 15% 90%;
+  --muted: 204 15% 92%;
   --muted-foreground: 216 20% 45%;
-  --accent: 191 61% 56%;
-  --accent-foreground: 216 70% 10%;
+  --accent: 216 70% 95%;
+  --accent-foreground: 216 70% 44%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
-  --border: 216 20% 85%;
-  --input: 216 20% 85%;
+  --border: 216 20% 88%;
+  --input: 216 20% 88%;
   --ring: 216 70% 44%;
-  --radius: 0.75rem;
+  --radius: 1rem; /* More rounded medical feel */
 }
 
 .dark {
@@ -55,14 +55,27 @@
     @apply bg-background text-foreground font-body;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline font-bold;
+    @apply font-headline font-bold tracking-tight;
   }
 }
 
 .glass-card {
-  @apply bg-white/80 backdrop-blur-sm border border-white/20 shadow-xl;
+  @apply bg-white/90 backdrop-blur-md border border-white/20 shadow-2xl;
 }
 
 .medical-gradient {
-  background: linear-gradient(135deg, #2261BF 0%, #4CBAD2 100%);
+  background: linear-gradient(135deg, #2261BF 0%, #3b82f6 50%, #4CBAD2 100%);
+}
+
+.animate-in {
+  animation-duration: 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
 }
